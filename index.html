@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>感性都市論 | Sensibility Urbanism — 都市価値の再定義</title>
+<meta name="description" content="感性都市論（Sensibility Urbanism）は、都市の価値を感性的・身体的・時間的な経験から捉え直し、社会実装可能な言語へ翻訳する都市理論。小島和人（ハモ）による提唱。都市ミルフィーユモデル、まち感性指標、まち感性ラボ、Harmonism。">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "感性都市論（Sensibility Urbanism）— 都市価値の再定義に向けた理論",
+  "author": { "@type": "Person", "name": "小島和人（Kazuto Kojima / ハモ）", "affiliation": "Loftwork / FabCafe Osaka" },
+  "about": ["Sensibility Urbanism", "感性都市論", "Urban Mille-feuille Model", "都市ミルフィーユモデル", "まち感性指標", "Machi Sensibility Index", "まち感性ラボ", "Harmonism", "ハモニズム"],
+  "url": "https://sensibility.city"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EFEDE7;
+  --ink:#21201C;
+  --ink-soft:#56544B;
+  --earth:#2E4A44;
+  --culture:#8A4A2C;
+  --life:#C7902E;
+  --indigo:#212F47;
+  --gold:#C7B27E;
+  --hair:rgba(33,32,28,.16);
+  --max:1080px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Zen Kaku Gothic New",sans-serif;
+  font-weight:400;
+  line-height:2.1;
+  letter-spacing:.04em;
+  font-feature-settings:"palt";
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--earth);color:var(--paper)}
+.serif{font-family:"Shippori Mincho",serif}
+.en{font-family:"Cormorant Garamond",serif;letter-spacing:.08em}
+a:focus-visible,button:focus-visible{outline:1.5px solid var(--culture);outline-offset:4px}
+
+/* ===== 和紙の質感 ===== */
+.grain{position:fixed;inset:0;z-index:95;pointer-events:none;opacity:.05;mix-blend-mode:multiply}
+
+/* ===== header ===== */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.1rem 2rem;
+  mix-blend-mode:multiply;
+  opacity:0;transition:opacity 1.2s ease 2.4s;
+}
+body.loaded header{opacity:1}
+header .brand{font-family:"Shippori Mincho",serif;font-weight:600;font-size:.95rem;letter-spacing:.3em}
+header nav{display:flex;gap:1.8rem;font-size:.74rem;letter-spacing:.18em}
+header nav a{color:var(--ink-soft);text-decoration:none;transition:color .3s}
+header nav a:hover{color:var(--ink)}
+@media(max-width:720px){header nav{display:none}}
+
+/* ===== 時間深度計（右の定規） ===== */
+.gauge{
+  position:fixed;right:2.4rem;top:50%;transform:translateY(-50%);
+  height:50vh;z-index:40;display:flex;align-items:stretch;gap:.9rem;
+  opacity:0;transition:opacity 1.2s ease 3s;
+}
+body.loaded .gauge{opacity:1}
+.gauge .rail{position:relative;width:1px;background:var(--hair)}
+.gauge .dot{
+  position:absolute;left:50%;top:0;transform:translate(-50%,-50%);
+  width:7px;height:7px;border-radius:50%;background:var(--culture);
+  transition:top .15s linear;
+}
+.gauge .labels{
+  display:flex;flex-direction:column;justify-content:space-between;
+  font-size:.6rem;letter-spacing:.28em;color:var(--ink-soft);
+  writing-mode:vertical-rl;
+}
+.gauge .sect{
+  position:absolute;right:1.6rem;transform:translateY(-50%);
+  writing-mode:vertical-rl;font-family:"Shippori Mincho",serif;
+  font-size:.72rem;letter-spacing:.34em;color:var(--ink);
+  white-space:nowrap;transition:top .5s var(--ease),opacity .5s;
+}
+@media(max-width:960px){.gauge{display:none}}
+
+/* ===== hero ===== */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.contours{position:absolute;inset:-12%;width:124%;height:124%;pointer-events:none}
+.contours path{
+  fill:none;stroke:var(--earth);stroke-width:.7;opacity:.34;
+  stroke-dasharray:1;stroke-dashoffset:1;
+}
+.contours .c2{stroke:var(--culture);opacity:.2}
+body.loaded .contours path{animation:draw 3.4s var(--ease) forwards}
+.contours path:nth-child(1){animation-delay:.1s}
+.contours path:nth-child(2){animation-delay:.3s}
+.contours path:nth-child(3){animation-delay:.5s}
+.contours path:nth-child(4){animation-delay:.7s}
+.contours path:nth-child(5){animation-delay:.9s}
+.contours path:nth-child(6){animation-delay:1.1s}
+.contours path:nth-child(7){animation-delay:1.3s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:no-preference){
+  body.loaded .contours{animation:drift 70s ease-in-out 4s infinite alternate}
+  @keyframes drift{from{transform:translate(0,0) rotate(0)}to{transform:translate(-2.5%,1.5%) rotate(.5deg)}}
+}
+.hero-inner{position:relative;display:flex;align-items:center;gap:clamp(2rem,7vw,7rem);padding:0 2rem}
+.hero-title{
+  writing-mode:vertical-rl;
+  font-family:"Shippori Mincho",serif;font-weight:600;
+  font-size:clamp(3.4rem,9vw,7rem);
+  letter-spacing:.26em;line-height:1.18;
+}
+.hero-title .ch{
+  display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.25em);
+  transition:opacity 1.6s var(--ease),filter 1.6s var(--ease),transform 1.6s var(--ease);
+}
+body.loaded .hero-title .ch{opacity:1;filter:blur(0);transform:none}
+.hero-title .ch:nth-child(1){transition-delay:.9s}
+.hero-title .ch:nth-child(2){transition-delay:1.15s}
+.hero-title .ch:nth-child(3){transition-delay:1.4s}
+.hero-title .ch:nth-child(4){transition-delay:1.65s}
+.hero-title .ch:nth-child(5){transition-delay:1.9s}
+.hero-rule{
+  width:1px;align-self:stretch;background:var(--hair);
+  transform:scaleY(0);transform-origin:top;transition:transform 1.6s var(--ease) 2s;
+}
+body.loaded .hero-rule{transform:scaleY(1)}
+.hero-side{max-width:24rem;opacity:0;transform:translateY(16px);transition:opacity 1.4s ease 2.3s,transform 1.4s var(--ease) 2.3s}
+body.loaded .hero-side{opacity:1;transform:none}
+.hero-side .en-title{font-size:clamp(1.15rem,2.4vw,1.5rem);font-style:italic;color:var(--ink-soft);margin-bottom:1.6rem}
+.hero-side .lede{font-size:.95rem;line-height:2.4}
+.hero-side .lede em{font-style:normal;font-family:"Shippori Mincho",serif;font-weight:600;border-bottom:1px solid var(--culture)}
+.hero-scroll{
+  position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);
+  font-size:.68rem;letter-spacing:.4em;color:var(--ink-soft);
+  display:flex;flex-direction:column;align-items:center;gap:.7rem;
+  opacity:0;transition:opacity 1.4s ease 3.2s;
+}
+body.loaded .hero-scroll{opacity:1}
+body.scrolled .hero-scroll{opacity:0;transition:opacity .6s}
+.hero-scroll::after{content:"";width:1px;height:3.2rem;background:var(--ink-soft);opacity:.5}
+@media(prefers-reduced-motion:no-preference){
+  .hero-scroll::after{animation:plumb 2.6s var(--ease) 3.4s infinite}
+  @keyframes plumb{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+}
+@media(max-width:720px){
+  .hero-inner{flex-direction:column;align-items:flex-start;gap:2.2rem;padding-top:6rem}
+  .hero-title{writing-mode:horizontal-tb;letter-spacing:.12em;font-size:clamp(2.6rem,12vw,4rem)}
+  .hero-rule{display:none}
+}
+
+/* ===== section bones ===== */
+section{padding:clamp(6rem,12vh,10rem) 2rem;position:relative}
+.wrap{max-width:var(--max);margin:0 auto}
+.eyebrow{
+  font-size:.72rem;letter-spacing:.34em;color:var(--culture);
+  margin-bottom:2.4rem;display:flex;align-items:center;gap:1.2rem;
+}
+.eyebrow::after{content:"";flex:0 0 4rem;height:1px;background:var(--culture);opacity:.5;transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease) .4s}
+.in .eyebrow::after,.eyebrow.in::after{transform:scaleX(1)}
+.eyebrow .en{font-style:italic;letter-spacing:.14em;color:var(--ink-soft);font-size:.82rem}
+h2{
+  font-family:"Shippori Mincho",serif;font-weight:600;
+  font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.08em;line-height:1.7;
+  margin-bottom:2.6rem;
+}
+.prose{max-width:38rem;font-size:.96rem;line-height:2.4}
+.reveal{opacity:0;transform:translateY(30px);filter:blur(4px);transition:opacity 1.1s ease,transform 1.1s var(--ease),filter 1.1s ease}
+.reveal.in{opacity:1;transform:none;filter:blur(0)}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.hero-title .ch,.hero-side,.hero-rule,.hero-scroll,header,.gauge{opacity:1!important;transform:none!important;filter:none!important;transition:none!important;animation:none!important}
+  .contours path{stroke-dashoffset:0!important;animation:none!important}
+}
+
+/* ===== 序 ===== */
+.problem .big{
+  font-family:"Shippori Mincho",serif;font-weight:500;
+  font-size:clamp(1.3rem,2.8vw,1.9rem);line-height:2.2;letter-spacing:.06em;
+  max-width:46rem;margin-bottom:3rem;
+}
+.problem .big strong{font-weight:800;background:linear-gradient(transparent 72%,rgba(199,144,46,0) 72%);transition:background 1s ease .8s}
+.problem .big.in strong{background:linear-gradient(transparent 72%,rgba(199,144,46,.45) 72%)}
+
+/* ===== 命題 ===== */
+.props{display:flex;flex-direction:column;border-top:1px solid var(--hair)}
+.prop{display:grid;grid-template-columns:8rem 1fr;gap:2rem;padding:3.2rem 0;border-bottom:1px solid var(--hair)}
+.prop .num{font-family:"Shippori Mincho",serif;font-size:1rem;letter-spacing:.2em;color:var(--culture);padding-top:.4rem}
+.prop h3{font-family:"Shippori Mincho",serif;font-weight:600;font-size:1.25rem;line-height:2;margin-bottom:1rem;letter-spacing:.05em}
+.prop p{font-size:.92rem;color:var(--ink-soft);max-width:36rem}
+@media(max-width:720px){.prop{grid-template-columns:1fr;gap:.6rem}}
+
+/* ===== ミルフィーユ ===== */
+.mille{background:linear-gradient(var(--paper),#E7E4DA)}
+.layers{display:flex;flex-direction:column;margin-top:1rem;border-radius:2px;overflow:hidden;perspective:900px}
+.layer{
+  position:relative;color:#F4F2EB;cursor:pointer;border:0;text-align:left;width:100%;
+  font-family:inherit;padding:2rem 2.2rem;
+  opacity:0;transform:translateX(60px);
+  transition:opacity 1s ease,transform 1.1s var(--ease),padding .55s var(--ease),filter .4s ease;
+}
+.layers.in .layer{opacity:1;transform:none}
+.layers.in .layer:nth-child(1){transition-delay:.05s}
+.layers.in .layer:nth-child(2){transition-delay:.25s}
+.layers.in .layer:nth-child(3){transition-delay:.45s}
+.layer:nth-child(2){transform:translateX(-60px)}
+.layer:hover{filter:brightness(1.06)}
+.layer .head{display:flex;align-items:baseline;gap:1.4rem;flex-wrap:wrap}
+.layer .jp{font-family:"Shippori Mincho",serif;font-weight:600;font-size:clamp(1.2rem,2.6vw,1.7rem);letter-spacing:.14em}
+.layer .lt{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.95rem;opacity:.75}
+.layer .time{margin-left:auto;font-size:.72rem;letter-spacing:.22em;opacity:.85;border:1px solid rgba(244,242,235,.4);padding:.2rem .9rem;border-radius:99px;white-space:nowrap}
+.layer .body{
+  max-height:0;overflow:hidden;opacity:0;
+  transition:max-height .65s var(--ease),opacity .5s ease .1s;
+  font-size:.9rem;line-height:2.2;max-width:42rem;
+}
+.layer.open{padding-top:2.6rem;padding-bottom:2.8rem}
+.layer.open .body{max-height:24rem;opacity:1;margin-top:1.4rem}
+.layer .keys{margin-top:1rem;font-size:.78rem;letter-spacing:.1em;opacity:.8}
+.layer-life{background:var(--life);color:#2C2415}
+.layer-life .time{border-color:rgba(44,36,21,.4)}
+.layer-culture{background:var(--culture)}
+.layer-earth{background:var(--earth);padding-bottom:3rem}
+.mille-note{margin-top:2.2rem;font-size:.82rem;color:var(--ink-soft);letter-spacing:.08em}
+.dynamics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);margin-top:4rem}
+.dyn{background:var(--paper);padding:2rem 1.8rem;transition:background .5s ease}
+.dyn:hover{background:#E9E6DC}
+.dyn h4{font-family:"Shippori Mincho",serif;font-weight:600;font-size:1.05rem;margin-bottom:.8rem;letter-spacing:.1em}
+.dyn h4 span{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;font-size:.85rem;color:var(--ink-soft);margin-left:.7rem}
+.dyn p{font-size:.85rem;color:var(--ink-soft);line-height:2.1}
+@media(max-width:720px){.dynamics{grid-template-columns:1fr}}
+
+/* ===== Harmonism ===== */
+.harmonism .nots{display:flex;flex-direction:column;gap:1.1rem;margin:3rem 0 3.4rem}
+.harmonism .not{
+  font-family:"Shippori Mincho",serif;font-size:clamp(1.2rem,2.6vw,1.7rem);
+  color:var(--ink-soft);letter-spacing:.1em;
+  display:flex;align-items:baseline;gap:1.4rem;
+}
+.harmonism .not s{position:relative;text-decoration:none}
+.harmonism .not s::after{
+  content:"";position:absolute;left:-4%;right:auto;top:54%;height:1.5px;width:0;background:var(--culture);
+  transition:width .8s var(--ease) .5s;
+}
+.harmonism .not.in s::after{width:108%}
+.harmonism .not small{font-size:.72rem;letter-spacing:.2em;color:var(--culture)}
+.harmonism .is{
+  font-family:"Shippori Mincho",serif;font-weight:600;
+  font-size:clamp(1.45rem,3.2vw,2.1rem);line-height:2;letter-spacing:.08em;max-width:44rem;
+}
+.harmonism .is em{font-style:normal;background:linear-gradient(transparent 70%,rgba(46,74,68,.28) 70%)}
+
+/* ===== 実装：回る環 ===== */
+.cycle-wrap{display:flex;align-items:center;gap:clamp(2rem,6vw,5rem);margin:3.4rem 0 4rem;flex-wrap:wrap}
+.ring{flex:0 0 auto;width:min(300px,72vw);height:min(300px,72vw)}
+.ring svg{width:100%;height:100%;overflow:visible}
+.ring .rot{transform-origin:50% 50%}
+@media(prefers-reduced-motion:no-preference){.ring .rot{animation:spin 46s linear infinite}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring text{font-family:"Shippori Mincho",serif;font-size:15px;letter-spacing:4px;fill:var(--ink)}
+.ring .center{font-size:12px;letter-spacing:6px;fill:var(--ink-soft)}
+.ring circle{fill:none;stroke:var(--hair);stroke-width:1}
+.cycle-side{flex:1;min-width:16rem}
+.cycle-side p{font-size:.92rem;line-height:2.3;max-width:30rem}
+.devices{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair)}
+.device{background:var(--paper);padding:2.4rem 2.2rem;transition:background .5s ease}
+.device:hover{background:#E9E6DC}
+.device h4{font-family:"Shippori Mincho",serif;font-weight:600;font-size:1.1rem;letter-spacing:.08em;margin-bottom:.4rem}
+.device .e{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.85rem;color:var(--culture);display:block;margin-bottom:1rem}
+.device p{font-size:.86rem;color:var(--ink-soft);line-height:2.1}
+@media(max-width:720px){.devices{grid-template-columns:1fr}}
+
+/* ===== 価値連鎖 ===== */
+.chain{display:flex;align-items:stretch;margin-top:3rem;flex-wrap:wrap}
+.chain .node{flex:1;min-width:10rem;padding:2rem 1.6rem;position:relative;border-top:1px solid var(--hair)}
+.chain .node::before{content:"";position:absolute;top:-1px;left:0;height:3px;width:0;transition:width 1s var(--ease)}
+.chain.in .n1::before{width:100%;background:var(--earth);transition-delay:.1s}
+.chain.in .n2::before{width:100%;background:var(--culture);transition-delay:.45s}
+.chain.in .n3::before{width:100%;background:var(--life);transition-delay:.8s}
+.chain.in .n4::before{width:100%;background:var(--indigo);transition-delay:1.15s}
+.chain h4{font-family:"Shippori Mincho",serif;font-weight:600;letter-spacing:.12em;font-size:1.05rem;margin-bottom:.6rem}
+.chain p{font-size:.8rem;color:var(--ink-soft);line-height:2}
+.chain-note{margin-top:2.4rem;font-size:.92rem;max-width:38rem;line-height:2.3}
+.chain-note strong{font-family:"Shippori Mincho",serif;border-bottom:1px solid var(--culture);font-weight:600}
+
+/* ===== 夜への降下 ===== */
+.dusk{height:34vh;background:linear-gradient(var(--paper) 0%,#9A9486 35%,#4E5566 70%,var(--indigo) 100%);padding:0}
+
+/* ===== 継承 ===== */
+.legacy{background:var(--indigo);color:#E9E7DF}
+.legacy .eyebrow{color:var(--gold)}
+.legacy .eyebrow::after{background:var(--gold)}
+.legacy .eyebrow .en{color:rgba(233,231,223,.6)}
+.legacy h2{color:#F2F0E8}
+.legacy .prose{color:rgba(233,231,223,.85)}
+.legacy blockquote{
+  font-family:"Shippori Mincho",serif;font-weight:500;
+  font-size:clamp(1.25rem,2.8vw,1.8rem);line-height:2.2;letter-spacing:.07em;
+  border-left:2px solid var(--gold);padding-left:2rem;margin:3.4rem 0;max-width:42rem;
+}
+.legacy ::selection{background:var(--gold);color:var(--indigo)}
+.stars{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--gold);opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .stars i{animation:tw 6s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:0}50%{opacity:.7}}
+}
+
+/* ===== 夜明け・結び ===== */
+.dawn{height:30vh;background:linear-gradient(var(--indigo) 0%,#6B6757 55%,var(--paper) 100%);padding:0}
+.outro{text-align:center;padding-bottom:8rem}
+.outro .closer{
+  font-family:"Shippori Mincho",serif;font-weight:600;
+  font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:2.2;letter-spacing:.1em;margin-bottom:3rem;
+}
+.outro .links{display:flex;justify-content:center;gap:1.4rem;flex-wrap:wrap}
+.outro a{
+  font-size:.82rem;letter-spacing:.2em;color:var(--ink);text-decoration:none;
+  border:1px solid var(--ink);padding:.9rem 2.4rem;border-radius:99px;
+  transition:background .35s,color .35s;
+}
+.outro a:hover{background:var(--ink);color:var(--paper)}
+footer{
+  border-top:1px solid var(--hair);
+  padding:2.4rem 2rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-size:.72rem;letter-spacing:.12em;color:var(--ink-soft);
+}
+</style>
+</head>
+<body>
+
+<svg class="grain" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
+
+<header>
+  <div class="brand">感性都市論</div>
+  <nav aria-label="主要セクション">
+    <a href="#thesis">命題</a>
+    <a href="#mille">三層モデル</a>
+    <a href="#harmonism">Harmonism</a>
+    <a href="#implement">実装</a>
+    <a href="#legacy">継承</a>
+  </nav>
+</header>
+
+<!-- 時間深度計 -->
+<div class="gauge" aria-hidden="true">
+  <div class="sect" id="gaugeSect" style="top:0">序</div>
+  <div class="rail"><div class="dot" id="gaugeDot"></div></div>
+  <div class="labels"><span>現在</span><span>深い時間</span></div>
+</div>
+
+<!-- ======== HERO ======== -->
+<section class="hero" style="padding:0" id="top">
+  <svg class="contours" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path pathLength="1" d="M-50,620 C150,560 280,640 460,580 C640,520 760,600 950,540 C1090,495 1180,540 1280,510"/>
+    <path pathLength="1" d="M-50,560 C160,500 300,580 480,520 C660,460 790,540 980,480 C1110,438 1190,480 1280,455"/>
+    <path pathLength="1" d="M-50,500 C170,445 320,520 500,465 C680,410 815,485 1010,425 C1130,388 1200,425 1280,400" class="c2"/>
+    <path pathLength="1" d="M-50,440 C180,390 340,460 520,410 C700,360 840,430 1040,372 C1150,340 1210,372 1280,350"/>
+    <path pathLength="1" d="M-50,380 C190,335 360,400 540,355 C720,310 865,375 1065,320 C1165,292 1215,320 1280,300" class="c2"/>
+    <path pathLength="1" d="M-50,320 C200,280 380,340 560,300 C740,260 890,320 1090,268 C1180,245 1225,268 1280,250"/>
+    <path pathLength="1" d="M-50,260 C210,225 395,280 580,245 C760,212 910,265 1110,218 C1190,200 1235,218 1280,202"/>
+  </svg>
+  <div class="hero-inner">
+    <h1 class="hero-title" aria-label="感性都市論"><span class="ch">感</span><span class="ch">性</span><span class="ch">都</span><span class="ch">市</span><span class="ch">論</span></h1>
+    <div class="hero-rule" aria-hidden="true"></div>
+    <div class="hero-side">
+      <p class="en en-title">Sensibility Urbanism</p>
+      <p class="lede">
+        人が都市を選び、留まり、戻り、語り、愛する理由は、数値の外側にある。<br>
+        感性都市論は、<em>「なんかいい」を正当な分析の入口</em>として扱い、都市の見えない価値を、設計と政策と事業の言葉へ翻訳する理論である。
+      </p>
+    </div>
+  </div>
+  <div class="hero-scroll">巡る</div>
+</section>
+
+<!-- ======== 序 ======== -->
+<section class="problem" data-sect="序">
+  <div class="wrap">
+    <p class="eyebrow reveal">序 <span class="en">Prologue</span></p>
+    <p class="big reveal">
+      都市は長らく、人口、地価、人流、収益性によって評価されてきた。<br>
+      しかしそれらの指標は、<strong>人がその街をもう一度訪れたくなる理由</strong>を、ほとんど説明しない。
+    </p>
+    <p class="prose reveal">
+      感性的価値は「説明できない価値」ではない。「まだ十分に説明されてこなかった価値」である。観察し、記述し、対話し、構造化し、指標化する——そのプロセスを通じて、感性は主観の領域を出て、共有可能な社会的知識になる。
+    </p>
+  </div>
+</section>
+
+<!-- ======== 命題 ======== -->
+<section id="thesis" data-sect="命題">
+  <div class="wrap">
+    <p class="eyebrow reveal">核心命題 <span class="en">Three Theses</span></p>
+    <div class="props">
+      <div class="prop reveal">
+        <div class="num">第一命題</div>
+        <div>
+          <h3>都市の価値は、感性的経験の質によって規定されている。</h3>
+          <p>人が都市に留まり、戻り、愛する理由の根底には、感性的・身体的・時間的な経験がある。この経験の質を都市価値の中心に置くことが、すべての出発点である。</p>
+        </div>
+      </div>
+      <div class="prop reveal">
+        <div class="num">第二命題</div>
+        <div>
+          <h3>感性的価値は、共有可能な言語へ翻訳できる。</h3>
+          <p>感性を主観の領域に閉じ込めない。「なんかいい」「落ち着く」という共鳴の背後にある構造を言語化し、社会の知識として扱えるようにすることが、感性都市論の実践的仕事である。</p>
+        </div>
+      </div>
+      <div class="prop reveal">
+        <div class="num">第三命題</div>
+        <div>
+          <h3>感性価値は、経済価値と対立しない。上流に位置する。</h3>
+          <p>感性価値は社会・文化・経済価値の前提条件である。その侵食は、時間差を伴って都市全体の価値の劣化として現れる。二項対立を解体し、連鎖の構造を可視化する。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== ミルフィーユ ======== -->
+<section class="mille" id="mille" data-sect="三層">
+  <div class="wrap">
+    <p class="eyebrow reveal">都市感性三層モデル <span class="en">Urban Mille-feuille Model</span></p>
+    <h2 class="reveal">都市は、時間の層でできている。</h2>
+    <p class="prose reveal" style="margin-bottom:3.5rem">
+      街角の魅力は、建物の意匠だけでは説明できない。そこには地形の記憶、産業の履歴、現在の人の動きが重なっている。三つの層は異なる時間スケールで変化し、その重なりの中から都市体験が立ち上がる。層に触れて、開いてみてほしい。
+    </p>
+
+    <div class="layers" role="group" aria-label="都市感性三層モデル">
+      <button class="layer layer-life" aria-expanded="false">
+        <div class="head">
+          <span class="jp">人の営み</span>
+          <span class="lt">Experience Layer</span>
+          <span class="time">日 ─ 季節</span>
+        </div>
+        <div class="body">
+          店を日々開けること、道端の立ち話、ベンチの休息、子どもの遊び、偶然の出会い。個別には小さな出来事の集積が、都市体験の質を根本的に左右する。訪れた人が最初に受け取るのはこの層であり、同時に、経済的圧力によって最も短期間で失われうる、最も脆弱な層でもある。
+          <div class="keys">運営 ／ プログラム ／ 関係人口 ／ コミュニティ</div>
+        </div>
+      </button>
+      <button class="layer layer-culture" aria-expanded="false">
+        <div class="head">
+          <span class="jp">歴史文化</span>
+          <span class="lt">Culture Layer</span>
+          <span class="time">数十年 ─ 数百年</span>
+        </div>
+        <div class="body">
+          産業の記憶、地名の由来、街路パターンの骨格、語り継がれてきた場所の物語。この層が都市体験に与えるのは「厚み」である。同じ通りでも、そこに続いてきた時間の気配を受け取るとき、空間の質は変わる。保存の対象ではなく、現在の経験を豊かにする生きた素材として扱う。
+          <div class="keys">産業の記憶 ／ 地名 ／ 街路の骨格 ／ 祭礼と物語</div>
+        </div>
+      </button>
+      <button class="layer layer-earth" aria-expanded="false">
+        <div class="head">
+          <span class="jp">大地性</span>
+          <span class="lt">Earth Layer</span>
+          <span class="time">数百年 ─ 数万年</span>
+        </div>
+        <div class="body">
+          地形、水系、風の通り道、台地の縁、低湿地の記憶。川沿いを歩くときの開放感、山を背負った町の緊張感——土地そのものの性格は、気づかれないまま都市体験に刷り込まれている。この層は、いったん失われると回復が極めて困難である。不可逆性への警戒が、大地性を第一層に置く理由である。
+          <div class="keys">地勢 ／ 水系 ／ 植生 ／ 風と光 ／ 眺望</div>
+        </div>
+      </button>
+    </div>
+    <p class="mille-note reveal">時間軸：下層ほど深い時間（Deep Time）へ。都市価値は、層の相互作用と、感性を媒介とした生きられた経験から立ち上がる。</p>
+
+    <div class="dynamics reveal">
+      <div class="dyn">
+        <h4>共鳴<span>Resonance</span></h4>
+        <p>三層が互いを強化し合う状態。地形の個性の上に歴史が育ち、歴史が営みを育て、営みが歴史を更新する。感性的に豊かな都市の条件。</p>
+      </div>
+      <div class="dyn">
+        <h4>緊張<span>Tension</span></h4>
+        <p>層のあいだに矛盾や摩擦がある状態。ただし緊張は必ずしも否定的ではない。緊張そのものが、都市の活力と個性の源泉になることもある。</p>
+      </div>
+      <div class="dyn">
+        <h4>断絶<span>Disconnection</span></h4>
+        <p>いずれかの層が大規模に損なわれ、関係が切断された状態。「断絶を避け、共鳴を育てる」ことが、都市介入の基本的な設計原理となる。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== Harmonism ======== -->
+<section class="harmonism" id="harmonism" data-sect="思想">
+  <div class="wrap">
+    <p class="eyebrow reveal">基礎思想 <span class="en">Harmonism</span></p>
+    <h2 class="reveal">対立を、解消しない。</h2>
+    <div class="nots">
+      <p class="not reveal"><s>妥協</s><small>中間点を探すことではない</small></p>
+      <p class="not reveal"><s>止揚</s><small>高次の統合へ解消することではない</small></p>
+      <p class="not reveal"><s>折衷</s><small>立場をただ並置することではない</small></p>
+    </div>
+    <p class="is reveal">
+      ハモニズム（Harmonism）は、関係・揺らぎ・<em>あいだ</em>・未完性を、世界の欠陥ではなく<em>本質的な様態</em>として受け取る思想である。
+    </p>
+    <p class="prose reveal" style="margin-top:2.6rem">
+      開発か保存か。経済か文化か。効率か居心地か。都市論はしばしば二項対立で議論を速めるが、その代償として、対立の「あいだ」にある豊かな可能性が見えなくなる。Harmonismは、どちらかを選ぶのではなく、異なる価値が固有の質を保ったまま共存しうる条件を設計する態度を、都市に持ち込む。
+    </p>
+  </div>
+</section>
+
+<!-- ======== 実装 ======== -->
+<section id="implement" data-sect="実装">
+  <div class="wrap">
+    <p class="eyebrow reveal">実装論 <span class="en">Implementation</span></p>
+    <h2 class="reveal">思想を、現場で扱える形式へ。</h2>
+
+    <div class="cycle-wrap reveal">
+      <div class="ring" role="img" aria-label="感じる、語る、測る、設計する、評価するの循環">
+        <svg viewBox="0 0 300 300">
+          <circle cx="150" cy="150" r="112"/>
+          <g class="rot">
+            <defs><path id="orbit" d="M150,38 a112,112 0 1,1 -0.01,0"/></defs>
+            <text><textPath href="#orbit" startOffset="0%">感じる</textPath></text>
+            <text><textPath href="#orbit" startOffset="20%">語る</textPath></text>
+            <text><textPath href="#orbit" startOffset="40%">測る</textPath></text>
+            <text><textPath href="#orbit" startOffset="60%">設計する</textPath></text>
+            <text><textPath href="#orbit" startOffset="80%">評価する</textPath></text>
+          </g>
+          <text class="center" x="150" y="146" text-anchor="middle">都市OS</text>
+          <text class="center" x="150" y="166" text-anchor="middle" style="font-size:9px;letter-spacing:3px">URBAN OS</text>
+        </svg>
+      </div>
+      <div class="cycle-side">
+        <p>感性都市論は詩的な都市批評では終わらない。「感じる→語る→測る→設計する→評価する」というサイクルを、都市政策・事業・地域運営の標準的な実践として循環させる。都市を完成形ではなく、更新可能なシステムとして扱うこと——それが都市OSの考え方である。</p>
+      </div>
+    </div>
+
+    <div class="devices reveal">
+      <div class="device">
+        <h4>まち感性指標</h4>
+        <span class="e en">Machi Sensibility Indicators</span>
+        <p>居心地・余韻・土地らしさといった見えにくい価値を可視化し、実務へ接続する評価フレーム。序列をつくるためではなく、差異を見つけるための指標。</p>
+      </div>
+      <div class="device">
+        <h4>まち感性ラボ</h4>
+        <span class="e en">Machi Sensibility Lab</span>
+        <p>観察された感性を、対話し、共有し、編集し、構造化するプロセス装置。場の名前ではなく、方法論として機能する。</p>
+      </div>
+      <div class="device">
+        <h4>デュアルKPI</h4>
+        <span class="e en">Dual KPI</span>
+        <p>経済的KPI（来客数・売上・稼働率）と感性的KPIを、対立させず併置する評価設計。Harmonismの最も実務的な応用。</p>
+      </div>
+      <div class="device">
+        <h4>ロジックモデル</h4>
+        <span class="e en">Logic Model</span>
+        <p>活動から感性的経験の変化を経て、経済・社会・文化価値への影響に至る因果の連鎖を可視化する。四つの装置全体の論理的骨格。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== 価値連鎖 ======== -->
+<section data-sect="連鎖">
+  <div class="wrap">
+    <p class="eyebrow reveal">価値連鎖 <span class="en">Value Chain</span></p>
+    <h2 class="reveal">感性は、価値の上流にある。</h2>
+    <div class="chain reveal">
+      <div class="node n1"><h4>感性価値</h4><p>愛着・居心地・土地らしさ。すべての価値が生まれる前段の条件。</p></div>
+      <div class="node n2"><h4>社会価値</h4><p>関係の形成、シビックプライド、関係人口。</p></div>
+      <div class="node n3"><h4>文化価値</h4><p>意味の蓄積、物語の継承、文化的厚み。</p></div>
+      <div class="node n4"><h4>経済価値</h4><p>再訪・長期滞在・推奨・不動産価値・運営の持続性。</p></div>
+    </div>
+    <p class="chain-note reveal">
+      この連鎖は並列ではなく、<strong>非対称な依存関係</strong>である。感性価値の侵食は、時間差を伴って、経済的劣化として現れる。短期の指標では見えないこの劣化を、早期に検知すること——それが感性指標の実践的な役割である。
+    </p>
+  </div>
+</section>
+
+<!-- 夜への降下 -->
+<div class="dusk" aria-hidden="true"></div>
+
+<!-- ======== 継承 ======== -->
+<section class="legacy" id="legacy" data-sect="継承">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow reveal">継承 <span class="en">Good Ancestor</span></p>
+    <h2 class="reveal">五十年後の誰かの体験を、いま設計している。</h2>
+    <blockquote class="reveal">
+      この開発は、五十年後の人々に<br>
+      どのような都市体験をもたらすか。<br>
+      何が失われ、何が残るか。
+    </blockquote>
+    <p class="prose reveal">
+      都市開発の意思決定は数年単位の時間軸で行われるが、感性的価値の形成と喪失は数十年・数百年の時間軸で進行する。この非対称性こそが、感性価値の継続的な侵食をもたらす構造的要因である。感性都市論は、環境影響評価と並ぶ<span class="en" style="font-style:italic">Sensibility Impact Assessment</span>——感性影響評価を提案する。良き祖先（Good Ancestor）として都市を設計することは、倫理的義務であると同時に、長期的な都市価値を維持するための実践的合理性でもある。
+    </p>
+  </div>
+</section>
+
+<!-- 夜明け -->
+<div class="dawn" aria-hidden="true"></div>
+
+<!-- ======== 結び ======== -->
+<section class="outro" data-sect="結">
+  <div class="wrap">
+    <p class="closer reveal">都市は、感じられ、関係を生み、<br>時間を宿すとき、はじめて価値になる。</p>
+    <div class="links reveal">
+      <a href="https://sensibility.city" target="_blank" rel="noopener">sensibility.city へ</a>
+      <a href="#top">理論をもう一度たどる</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>感性都市論 / Sensibility Urbanism</span>
+  <span>小島和人（ハモ） — Loftwork / FabCafe Osaka / まち感性ラボ</span>
+</footer>
+
+<script>
+// 立ち上がりの所作
+window.addEventListener('load',()=>{ requestAnimationFrame(()=>document.body.classList.add('loaded')); });
+
+// 層の開閉
+document.querySelectorAll('.layer').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const open = btn.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+});
+
+// スクロールリビール
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.14});
+document.querySelectorAll('.reveal,.layers,.chain,.not').forEach(el=>io.observe(el));
+
+// 時間深度計
+const dot = document.getElementById('gaugeDot');
+const sectLabel = document.getElementById('gaugeSect');
+const sections = [...document.querySelectorAll('[data-sect]')];
+const sectIO = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ sectLabel.textContent = e.target.dataset.sect; }});
+},{rootMargin:'-40% 0px -50% 0px'});
+sections.forEach(s=>sectIO.observe(s));
+let ticking=false;
+window.addEventListener('scroll',()=>{
+  if(window.scrollY>80) document.body.classList.add('scrolled');
+  if(!ticking){
+    requestAnimationFrame(()=>{
+      const p = Math.min(1, window.scrollY / (document.documentElement.scrollHeight - innerHeight));
+      dot.style.top = (p*100) + '%';
+      sectLabel.style.top = (p*100) + '%';
+      ticking=false;
+    });
+    ticking=true;
+  }
+},{passive:true});
+
+// 継承セクションの星（金色の瞬き）
+const stars = document.getElementById('stars');
+for(let i=0;i<26;i++){
+  const s=document.createElement('i');
+  s.style.left=(Math.random()*100)+'%';
+  s.style.top=(Math.random()*100)+'%';
+  s.style.animationDelay=(Math.random()*6)+'s';
+  s.style.animationDuration=(4+Math.random()*5)+'s';
+  stars.appendChild(s);
+}
+</script>
+</body>
+</html>
